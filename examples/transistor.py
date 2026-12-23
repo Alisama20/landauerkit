@@ -5,7 +5,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from landauerkit import BallisticTransistor, molecule
+from quansport import BallisticTransistor, molecule
 
 IMAGES = Path(__file__).parent.parent / "docs" / "images"
 BLUES = ("#a9cbf0", "#6ea6e5", "#2a78d6", "#1c5399", "#0f3059")

@@ -9,7 +9,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from landauerkit import strip
+from quansport import strip
 
 IMAGES = Path(__file__).parent.parent / "docs" / "images"
 LENGTH, WIDTH, STEP = 400.0, 200.0, 4.0  # nm

@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 from scipy.integrate import quad
 
-from landauerkit import BallisticTransistor
-from landauerkit.constants import BOLTZMANN, CHARGE, KINETIC, VACUUM
+from quansport import BallisticTransistor
+from quansport.constants import BOLTZMANN, CHARGE, KINETIC, VACUUM
 
 PLANCK, ELECTRON = 1.054571817e-34, 9.1093837e-31  # J s, kg
 

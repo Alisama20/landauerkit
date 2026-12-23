@@ -10,7 +10,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from landauerkit import graphene
+from quansport import graphene
 
 IMAGES = Path(__file__).parent.parent / "docs" / "images"
 LENGTH, WIDTH = 3.0, 16.0  # nm

@@ -8,8 +8,8 @@ import numpy as np
 from numpy.typing import ArrayLike
 from scipy.optimize import brentq
 
-from landauerkit._integrate import Array
-from landauerkit.constants import BOLTZMANN, CHARGE, HBAR, KINETIC, VACUUM
+from quansport._integrate import Array
+from quansport.constants import BOLTZMANN, CHARGE, HBAR, KINETIC, VACUUM
 
 __all__ = ["BallisticTransistor"]
 

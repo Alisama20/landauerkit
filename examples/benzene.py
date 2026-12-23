@@ -9,7 +9,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from landauerkit import molecule
+from quansport import molecule
 
 IMAGES = Path(__file__).parent.parent / "docs" / "images"
 HOPPING = -2.5  # eV, between the orbitals of two neighbours

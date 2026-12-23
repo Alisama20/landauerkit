@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from landauerkit import graphene, lattice, strip
-from landauerkit.constants import FLUX, HBAR, KINETIC
+from quansport import graphene, lattice, strip
+from quansport.constants import FLUX, HBAR, KINETIC
 
 
 def test_channels_of_a_strip():

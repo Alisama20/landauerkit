@@ -13,9 +13,9 @@ from numpy.typing import ArrayLike, NDArray
 from scipy.optimize import brentq
 from scipy.signal import find_peaks
 
-from landauerkit._integrate import Array, fermi_poles, integrate
-from landauerkit.constants import BOLTZMANN, CHARGE, CONDUCTANCE_QUANTUM, HBAR, KINETIC
-from landauerkit.leads import Lead
+from quansport._integrate import Array, fermi_poles, integrate
+from quansport.constants import BOLTZMANN, CHARGE, CONDUCTANCE_QUANTUM, HBAR, KINETIC
+from quansport.leads import Lead
 
 __all__ = ["Device", "Levels", "Thermoelectric", "fermi"]
 
@@ -68,9 +68,9 @@ def fermi(energy: ArrayLike, mu: float, temperature: float) -> Array:
 class Device:
     """A Hamiltonian in slices, with a contact at each end.
 
-    Each slice is only joined to the next one and to the one before. [`chain`][landauerkit.chain],
-    [`molecule`][landauerkit.molecule], [`strip`][landauerkit.strip] and
-    [`graphene`][landauerkit.graphene] make the usual ones.
+    Each slice is only joined to the next one and to the one before. [`chain`][quansport.chain],
+    [`molecule`][quansport.molecule], [`strip`][quansport.strip] and
+    [`graphene`][quansport.graphene] make the usual ones.
 
     Parameters
     ----------
@@ -381,7 +381,7 @@ class Device:
         A well of 5 nm and 0.3 eV in gallium arsenide, with the two bound states below zero:
 
         >>> import numpy as np
-        >>> from landauerkit import chain
+        >>> from quansport import chain
         >>> x = np.arange(0, 15, 0.05)
         >>> well = chain(np.where(abs(x - 7.5) < 2.5, -0.3, 0), step=0.05, mass=0.067)
         >>> well.levels(-0.3, -0.001).energy.round(2)

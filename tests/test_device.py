@@ -3,8 +3,8 @@ import pytest
 from scipy.integrate import quad
 from scipy.optimize import brentq
 
-from landauerkit import CONDUCTANCE_QUANTUM, Device, Periodic, WideBand, chain, fermi, molecule
-from landauerkit.constants import BOLTZMANN, CHARGE, HBAR, KINETIC
+from quansport import CONDUCTANCE_QUANTUM, Device, Periodic, WideBand, chain, fermi, molecule
+from quansport.constants import BOLTZMANN, CHARGE, HBAR, KINETIC
 
 
 def lorentz(energy, level, left, right):

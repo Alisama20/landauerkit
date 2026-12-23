@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.ndimage import gaussian_filter, map_coordinates
 
-from landauerkit import strip
+from quansport import strip
 
 IMAGES = Path(__file__).parent.parent / "docs" / "images"
 LENGTH, WIDTH, STEP = 1800.0, 1000.0, 5.0  # nm

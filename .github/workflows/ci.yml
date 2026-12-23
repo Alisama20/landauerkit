@@ -63,7 +63,7 @@ jobs:
       - run: uvx twine check --strict dist/*
       - name: Import the wheel outside the source tree
         working-directory: /tmp
-        run: uv run --isolated --no-project --with "$GITHUB_WORKSPACE"/dist/*.whl python -c "import landauerkit; print(landauerkit.__version__)"
+        run: uv run --isolated --no-project --with "$GITHUB_WORKSPACE"/dist/*.whl python -c "import quansport; print(quansport.__version__)"
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: dist
