@@ -17,6 +17,6 @@ body:
   - type: input
     attributes:
       label: Versions
-      placeholder: landauerkit 0.1.0, Python 3.13, NumPy 2.3, SciPy 1.16
+      placeholder: quansport 0.1.0, Python 3.13, NumPy 2.3, SciPy 1.16
     validations:
       required: true

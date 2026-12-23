@@ -5,8 +5,8 @@
 With [uv](https://docs.astral.sh/uv/):
 
 ```bash
-git clone https://github.com/Alisama20/landauerkit
-cd landauerkit
+git clone https://github.com/Alisama20/quansport
+cd quansport
 uv sync --all-extras
 ```
 

@@ -1,7 +1,7 @@
-# landauerkit
+# quansport
 
-[![CI](https://github.com/Alisama20/landauerkit/actions/workflows/ci.yml/badge.svg)](https://github.com/Alisama20/landauerkit/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/landauerkit)](https://pypi.org/project/landauerkit/)
+[![CI](https://github.com/Alisama20/quansport/actions/workflows/ci.yml/badge.svg)](https://github.com/Alisama20/quansport/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/quansport)](https://pypi.org/project/quansport/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -20,7 +20,7 @@ It only needs NumPy and SciPy, and there is nothing to compile.
 ## Installation
 
 ```bash
-pip install landauerkit
+pip install quansport
 ```
 
 ## Quick start
@@ -29,7 +29,7 @@ Two barriers of 0.3 eV in gallium arsenide, with a well between them:
 
 ```python
 import numpy as np
-from landauerkit import chain
+from quansport import chain
 
 step = 0.1  # nm
 x = np.arange(0, 20, step)
@@ -51,7 +51,7 @@ Energies are in eV, lengths in nm, temperatures in K and currents in A. The curr
 A molecule with one level, whose energy goes up as it fills:
 
 ```python
-from landauerkit import molecule
+from quansport import molecule
 
 level = molecule(0.3, left=0.1, right=0.1)  # energy and rate of escape to each metal [eV]
 level.current(0.5, -0.5, temperature=298)  # 1.96e-05 A
@@ -61,7 +61,7 @@ level.charged(1.5, 0.5, -0.5, temperature=298).current(0.5, -0.5, temperature=29
 A strip in a magnetic field. The electrons go along the edges, and the conductance is a whole number:
 
 ```python
-from landauerkit import strip
+from quansport import strip
 
 
 def impurity(x, y):
@@ -124,7 +124,7 @@ How it works is in [`docs/method.md`](docs/method.md).
 ## Limits
 
 - The electrons do not lose energy or phase inside the device.
-- The electrons only see each other through `charged`, which moves all the levels together. It does not give the steps of the Coulomb blockade. The potential does not follow the charge point by point yet ([#6](https://github.com/Alisama20/landauerkit/issues/6)).
+- The electrons only see each other through `charged`, which moves all the levels together. It does not give the steps of the Coulomb blockade. The potential does not follow the charge point by point yet ([#6](https://github.com/Alisama20/quansport/issues/6)).
 - There are two contacts, at the ends.
 - Very narrow resonances can be missed in the integrals if a slice has more than eight sites.
 
@@ -132,7 +132,7 @@ For large systems with any shape and many contacts, see [Kwant](https://kwant-pr
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The original coursework is in the tag [`coursework`](https://github.com/Alisama20/landauerkit/tree/coursework).
+See [CONTRIBUTING.md](CONTRIBUTING.md). The original coursework is in the tag [`coursework`](https://github.com/Alisama20/quansport/tree/coursework).
 
 ## Reference
 
@@ -144,7 +144,7 @@ The coursework followed *Nanoelectronics* by M. Baldo and *Quantum Transport: At
 
 **A. S. Amari Rabah**
 
-Project began as part of the coursework for *Characterization, Simulation and Modeling of Electronic Nanodevices* — Master's Degree in Physics: Radiation, Nanotechnology, Particles and Astrophysics, University of Granada, Spain.
+Project began as part of the coursework for *Nanoelectronics* — Bachelor's Degree in Physics, University of Granada, Spain.
 
 ## License
 

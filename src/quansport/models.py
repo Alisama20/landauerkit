@@ -9,10 +9,10 @@ from typing import Literal
 import numpy as np
 from numpy.typing import ArrayLike
 
-from landauerkit._integrate import Array
-from landauerkit.constants import FLUX, KINETIC
-from landauerkit.device import Device, Matrix
-from landauerkit.leads import Periodic, WideBand
+from quansport._integrate import Array
+from quansport.constants import FLUX, KINETIC
+from quansport.device import Device, Matrix
+from quansport.leads import Periodic, WideBand
 
 __all__ = ["chain", "graphene", "lattice", "molecule", "strip"]
 
@@ -43,7 +43,7 @@ def chain(
     A barrier of 1 nm and 0.3 eV:
 
     >>> import numpy as np
-    >>> from landauerkit import chain
+    >>> from quansport import chain
     >>> x = np.arange(0, 5, 0.05)
     >>> barrier = chain(np.where(abs(x - 2.5) < 0.5, 0.3, 0), step=0.05)
     >>> barrier.transmission([0.1, 0.4]).round(2)
@@ -81,7 +81,7 @@ def molecule(hamiltonian: ArrayLike, left: ArrayLike, right: ArrayLike) -> Devic
     --------
     One level is fully open at its energy if both contacts are the same:
 
-    >>> from landauerkit import molecule
+    >>> from quansport import molecule
     >>> level = molecule(0.3, left=0.1, right=0.1)
     >>> level.transmission([0.3, 0.4]).round(12)
     array([1. , 0.5])
@@ -180,7 +180,7 @@ def strip(
     --------
     Each channel that opens adds one to the transmission:
 
-    >>> from landauerkit import strip
+    >>> from quansport import strip
     >>> strip(length=20, width=50, step=2, mass=0.067).transmission([0.005, 0.015]).round(5)
     array([1., 2.])
     """
@@ -228,7 +228,7 @@ def graphene(
 
     Examples
     --------
-    >>> from landauerkit import graphene
+    >>> from quansport import graphene
     >>> ribbon = graphene(length=5, width=3)
     >>> ribbon.transmission([0.01, 1.0]).round(3)
     array([1., 3.])

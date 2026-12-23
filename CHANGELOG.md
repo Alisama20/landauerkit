@@ -4,7 +4,7 @@ The format is the one of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ## [0.1.0] - 2026-12-23
 
-First version as a package. The original coursework is in the tag [`coursework`](https://github.com/Alisama20/landauerkit/tree/coursework).
+First version as a package. The original coursework is in the tag [`coursework`](https://github.com/Alisama20/quansport/tree/coursework).
 
 ### Added
 
@@ -21,4 +21,4 @@ First version as a package. The original coursework is in the tag [`coursework`]
 - The code failed with the present versions of NumPy (#3).
 - The splitting of the double well was the distance between levels of two different wells (#4).
 
-[0.1.0]: https://github.com/Alisama20/landauerkit/releases/tag/v0.1.0
+[0.1.0]: https://github.com/Alisama20/quansport/releases/tag/v0.1.0

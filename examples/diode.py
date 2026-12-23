@@ -9,7 +9,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from landauerkit import chain
+from quansport import chain
 
 IMAGES = Path(__file__).parent.parent / "docs" / "images"
 STEP = 0.1  # nm
