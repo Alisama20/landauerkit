@@ -12,6 +12,7 @@ A small Python library for quantum transport: how electrons cross a structure th
 - **Charge** and density of states in each site, for the electrons of each contact.
 - **Bound states and resonances**, with their width. The integrals do not miss them, even if they are very narrow.
 - **Magnetic fields**, and potentials of any shape.
+- **Layers with doping**, where the potential follows the charge (Schrödinger and Poisson).
 
 It only needs NumPy and SciPy, and there is nothing to compile.
 
@@ -73,6 +74,20 @@ hall.transmission(0.012)  # 1.000
 hall.local_density(0.012, side="left")  # at the points hall.sites
 ```
 
+Layers with doping. The charge changes the potential, and the program finds both:
+
+```python
+from quansport import Layers
+
+doping = np.full(120, 1e18)  # donors in each cubic centimetre
+doping[40:80] = 1e16
+state = Layers(np.zeros(120), step=0.5, mass=0.067, doping=doping).solve(voltage=0.05)
+
+state.current_density  # 7.82e+09 A/m2
+state.density[60]  # 2.8e+17 electrons in each cubic centimetre
+state.potential  # at the 120 points [eV]
+```
+
 ## Devices
 
 | Function | Device |
@@ -83,6 +98,7 @@ hall.local_density(0.012, side="left")  # at the points hall.sites
 | `graphene(length, width, edge, potential, field)` | ribbon with zigzag or armchair edges |
 | `lattice(cell, period, slices, bond, hopping, ...)` | any lattice with neighbours at the same distance |
 | `Device(blocks, hoppings, left, right)` | your own Hamiltonian |
+| `Layers(band, step, mass, doping, permittivity)` | semiconductors with doping, where the potential follows the charge |
 | `BallisticTransistor(mass, oxide, ...)` | transistor without collisions |
 
 A potential is a function of `x` and `y`. Where it is infinite there are no sites, so it can also cut the shape of the device. A contact is any object with a method `self_energy(energies)`.
@@ -103,6 +119,10 @@ The picture above is [`branched_flow.py`](examples/branched_flow.py), with 70 00
 
 <img width="780" alt="Bands of two barriers with a level in the well, and current against voltage at 77 and 300 kelvin" src="docs/images/diode.png">
 
+[`diode_charge.py`](examples/diode_charge.py): another diode, where the potential follows the charge. The electrons in the well raise its level, so there are two currents for the same voltage. Real diodes do this too [2].
+
+<img width="780" alt="Current against voltage, with a jump at 0.5 volts if the voltage goes up and at 0.3 volts if it goes down, and the two potentials at 0.4 volts" src="docs/images/diode_charge.png">
+
 [`graphene.py`](examples/graphene.py): the conductivity of graphene without electrons. [`transistor.py`](examples/transistor.py): transistor without collisions, and a level that fills.
 
 ## Accuracy
@@ -116,15 +136,20 @@ The picture above is [`branched_flow.py`](examples/branched_flow.py), with 70 00
 | Current through a level of 1e-10 eV | formula | 1e-8 |
 | Conductivity of graphene without electrons | $`4e^2/\pi h`$, for a very wide sheet [1] | 1% |
 | Fano factor of graphene without electrons | 1/3, for a very wide sheet [1] | 3% |
+| Potential of a uniform layer with doping | integral of Fermi | 1e-5 eV with a step of 0.25 nm, second order |
+| Potential between two dopings | difference of the chemical potentials | 4e-4 eV of 0.11 eV |
+| Potential of heavy electrons | classical gas, with another program | 2e-4 eV |
 
-The transmission of a line of 1000 points at 1000 energies takes 0.04 s, and a strip of 100 × 99 points takes 0.35 s for each energy.
+The transmission of a line of 1000 points at 1000 energies takes 0.04 s, and a strip of 100 × 99 points takes 0.35 s for each energy. The diode with charge takes about half a second for each voltage.
 
 How it works is in [`docs/method.md`](docs/method.md).
 
 ## Limits
 
 - The electrons do not lose energy or phase inside the device.
-- The electrons only see each other through `charged`, which moves all the levels together. It does not give the steps of the Coulomb blockade. The potential does not follow the charge point by point yet ([#6](https://github.com/Alisama20/quansport/issues/6)).
+- The electrons only see each other through the mean potential of `charged` and `Layers`. There are no steps of the Coulomb blockade.
+- In `Layers` the band is parabolic and all the donors are ionized. The electrons move along the layers with the mass of the first point.
+- The `reservoirs` of `Layers` fill the well before a barrier, but the current of the electrons caught there is not included ([#9](https://github.com/Alisama20/quansport/issues/9)).
 - There are two contacts, at the ends.
 - Very narrow resonances can be missed in the integrals if a slice has more than eight sites.
 
@@ -134,9 +159,10 @@ For large systems with any shape and many contacts, see [Kwant](https://kwant-pr
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). The original coursework is in the tag [`coursework`](https://github.com/Alisama20/quansport/tree/coursework).
 
-## Reference
+## References
 
 1. J. Tworzydło, B. Trauzettel, M. Titov, A. Rycerz and C. W. J. Beenakker, *Physical Review Letters* **96**, 246802 (2006).
+2. V. J. Goldman, D. C. Tsui and J. E. Cunningham, *Physical Review Letters* **58**, 1256 (1987).
 
 The coursework followed *Nanoelectronics* by M. Baldo and *Quantum Transport: Atom to Transistor* by S. Datta.
 

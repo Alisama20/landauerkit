@@ -64,6 +64,24 @@ With a voltage, the program adds the electrons from the left contact between the
 
 `charged` moves all the levels by $`U = U_0\,(N - N_0)`$, where $`N`$ depends on $`U`$. As $`N`$ goes down when $`U`$ goes up, there is only one solution, and the method of Brent finds it.
 
+## Layers with doping
+
+The potential $`\phi`$ of the charge follows the equation of Poisson,
+
+```math
+\frac{d}{dx}\left(\varepsilon \frac{d\phi}{dx}\right) = e^2 (N_D - n),
+```
+
+as an energy of the electrons. It is flat at the ends, and its value there is the one that makes the charge zero. The density $`n`$ is the one of `chain` with the band plus $`\phi`$, and with the logarithm of the section on integrals for the motion along the layers.
+
+- **Equilibrium.** The logarithm is a sum over the poles of $`f`$. Each term is an integral of $`G`$ above the pole, where it is smooth, and the weights of all of them are joined in the same energies.
+- **Voltage.** Each point starts in equilibrium with the contact at its side of the barrier. An integral over real energies adds the electrons that come from the other side.
+- **Reservoirs.** Without collisions, nothing fills a level under the bottom of the band of the contact. Such levels appear in the well that a voltage makes before a barrier, and the charge there is then wrong. The points of a reservoir stay in equilibrium with its contact, as in [7].
+
+The density depends on the potential as an exponential, so the method of Newton takes many steps. The program uses the idea of [8]: until the next step, the density of each point follows the potential as in a classical gas, with the slope of the quantum one. When the changes are below $`k_BT/2`$, it also uses the last steps, with the method of Anderson [9]. The diode of the example takes about five steps for each voltage.
+
+There can be two solutions. `solve` finds the one next to its start, and `sweep` starts each voltage from the one before.
+
 ## Models
 
 `chain` uses finite differences with a mass that can change: the hopping between two points is $`-\hbar^2 / 2 m a^2`$ with the mean of the two masses. The error is of second order in the step $`a`$. `strip` is the same in two dimensions. A magnetic field multiplies each hopping along x by a phase, with the vector potential $`(-By, 0)`$, so all the slices of the contacts are equal.
@@ -85,6 +103,7 @@ $`U`$ is the top of the barrier over the chemical potential of the source. The g
 - The conductivity and the Fano factor of a wide sheet of graphene [6].
 - Currents through resonances of 1e-1 to 1e-10 eV.
 - The charge, against the sum over the wave functions of a closed box and against direct integrals.
+- Layers with doping: the chemical potential of a uniform one, the potential between two dopings, and a classical gas solved with another method.
 
 ## References
 
@@ -94,3 +113,6 @@ $`U`$ is the top of the barrier over the chemical potential of the source. The g
 4. K. Natori, *Journal of Applied Physics* **76**, 4879 (1994).
 5. A. Rahman, J. Guo, S. Datta and M. Lundstrom, *IEEE Transactions on Electron Devices* **50**, 1853 (2003).
 6. J. Tworzydło, B. Trauzettel, M. Titov, A. Rycerz and C. W. J. Beenakker, *Physical Review Letters* **96**, 246802 (2006).
+7. G. Klimeck, R. Lake, R. C. Bowen, W. R. Frensley and T. S. Moise, *Applied Physics Letters* **67**, 2539 (1995).
+8. A. Trellakis, A. T. Galick, A. Pacelli and U. Ravaioli, *Journal of Applied Physics* **81**, 7880 (1997).
+9. D. G. Anderson, *Journal of the ACM* **12**, 547 (1965).
