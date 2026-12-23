@@ -1,31 +1,15 @@
-# Byte-compiled / optimized / DLL files
 __pycache__/
-*.py[codz]
-*$py.class
-
-# Distribution / packaging
+*.py[cod]
+.venv/
+venv/
 build/
 dist/
-*.egg-info/
-*.egg
-
-# Environments
-.env
-.envrc
-.venv
-env/
-venv/
-
-# Jupyter
-.ipynb_checkpoints
-
-# mypy / ruff
-.mypy_cache/
-.ruff_cache/
-
-# pytest
-.pytest_cache/
+uv.lock
 .coverage
-
-# Claude
-.claude/
+htmlcov/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
