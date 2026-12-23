@@ -18,6 +18,7 @@ keywords = [
     "molecular-electronics",
     "graphene",
     "quantum-hall-effect",
+    "schrodinger-poisson",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
